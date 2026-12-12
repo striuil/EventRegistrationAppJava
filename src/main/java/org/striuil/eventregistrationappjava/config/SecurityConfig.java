@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // public/visitor endpoints, static assets, and forwarded jsp/error paths
                         .requestMatchers("/", "/events", "/events/{id:[0-9]+}", "/login", "/register",
-                                "/css/**", "/js/**", "/images/**", "/error", "/WEB-INF/jsp/**").permitAll()
+                                "/css/**", "/js/**", "/images/**", "/error/**", "/WEB-INF/jsp/**").permitAll()
                         // read-only public json endpoints planned for step 8 (described in the project protocol)
                         .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/{id:[0-9]+}").permitAll()
                         // admin management
@@ -43,7 +43,6 @@ public class SecurityConfig {
                         .requestMatchers("/security-test/admin")
                         .hasRole("ADMIN")
 
-                        .requestMatchers("/403", "/404").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

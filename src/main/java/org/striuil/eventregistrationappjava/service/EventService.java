@@ -4,6 +4,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.striuil.eventregistrationappjava.dto.EventForm;
+import org.striuil.eventregistrationappjava.exception.BusinessRuleException;
+import org.striuil.eventregistrationappjava.exception.ResourceNotFoundException;
 import org.striuil.eventregistrationappjava.model.Category;
 import org.striuil.eventregistrationappjava.model.Event;
 import org.striuil.eventregistrationappjava.model.User;
@@ -43,7 +45,7 @@ public class EventService {
     @Transactional(readOnly = true)
     public Event getEventDetails(Long eventId) {
         return eventRepository.findById(eventId)
-                .orElseThrow(() -> new IllegalArgumentException("Event not found: " + eventId));
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found: " + eventId));
     }
 
     @Transactional(readOnly = true)
@@ -63,7 +65,7 @@ public class EventService {
     @Transactional(readOnly = true)
     public Event getEventForManagement(Long eventId, String username, boolean isAdmin) {
         Event event = eventRepository.findById(eventId)
-                .orElseThrow(() -> new IllegalArgumentException("Event not found: " + eventId));
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found: " + eventId));
         checkCanManage(event, username, isAdmin);
         return event;
     }
@@ -74,7 +76,7 @@ public class EventService {
 
         User organizer = getUserByUsername(username);
         Category category = categoryRepository.findById(form.getCategoryId())
-                .orElseThrow(() -> new IllegalArgumentException("Category not found: " + form.getCategoryId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found: " + form.getCategoryId()));
 
         Event event = new Event();
         applyForm(event, form, category);
@@ -90,7 +92,7 @@ public class EventService {
         validateEventRules(form, eventId);
 
         Category category = categoryRepository.findById(form.getCategoryId())
-                .orElseThrow(() -> new IllegalArgumentException("Category not found: " + form.getCategoryId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found: " + form.getCategoryId()));
 
         applyForm(event, form, category);
         return eventRepository.save(event);
@@ -113,18 +115,18 @@ public class EventService {
 
     private void validateEventRules(EventForm form, Long existingEventId) {
         if (form.getCapacity() == null || form.getCapacity() <= 0) {
-            throw new IllegalArgumentException("Event capacity must be positive.");
+            throw new BusinessRuleException("Event capacity must be positive.");
         }
         if (!form.getEndTime().isAfter(form.getStartTime())) {
-            throw new IllegalArgumentException("Event end time must be after start time.");
+            throw new BusinessRuleException("Event end time must be after start time.");
         }
         if (form.getRegistrationDeadline().isAfter(form.getStartTime())) {
-            throw new IllegalArgumentException("Registration deadline cannot be after event start time.");
+            throw new BusinessRuleException("Registration deadline cannot be after event start time.");
         }
         if (existingEventId != null) {
             long confirmedCount = registrationRepository.countByEventIdAndStatus(existingEventId, "CONFIRMED");
             if (form.getCapacity() < confirmedCount) {
-                throw new IllegalArgumentException("Capacity cannot be lower than current confirmed registrations (" + confirmedCount + ").");
+                throw new BusinessRuleException("Capacity cannot be lower than current confirmed registrations (" + confirmedCount + ").");
             }
         }
     }
@@ -146,7 +148,7 @@ public class EventService {
         }
         User currentUser = getUserByUsername(username);
         if (!event.getOrganizer().getId().equals(currentUser.getId())) {
-            throw new AccessDeniedException("You can only manage your own events.");
+            throw new BusinessRuleException("You can only manage your own events.");
         }
     }
 

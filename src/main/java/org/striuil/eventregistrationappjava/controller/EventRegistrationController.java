@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.striuil.eventregistrationappjava.exception.BusinessRuleException;
 import org.striuil.eventregistrationappjava.model.Event;
 import org.striuil.eventregistrationappjava.repository.CategoryRepository;
 import org.striuil.eventregistrationappjava.service.EventService;
@@ -58,7 +59,7 @@ public class EventRegistrationController {
             registrationService.register(id, auth.getName());
             redirectAttributes.addFlashAttribute("message", "Registration confirmed!");
             return "redirect:/registrations";
-        } catch (IllegalArgumentException | IllegalStateException ex) {
+        } catch (BusinessRuleException | IllegalStateException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
             return "redirect:/events/" + id;
         }
@@ -78,7 +79,7 @@ public class EventRegistrationController {
             boolean isAdmin = hasRole(auth, "ROLE_ADMIN");
             registrationService.cancelRegistration(id, auth.getName(), isAdmin);
             redirectAttributes.addFlashAttribute("message", "Registration cancelled.");
-        } catch (IllegalArgumentException | IllegalStateException | AccessDeniedException ex) {
+        } catch (BusinessRuleException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/registrations";
