@@ -1,6 +1,5 @@
 package org.striuil.eventregistrationappjava.controller;
 
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Controller;
@@ -11,20 +10,20 @@ import org.striuil.eventregistrationappjava.exception.BusinessRuleException;
 import org.striuil.eventregistrationappjava.model.Event;
 import org.striuil.eventregistrationappjava.repository.CategoryRepository;
 import org.striuil.eventregistrationappjava.service.EventService;
-import org.striuil.eventregistrationappjava.service.RegistrationService;
+import org.striuil.eventregistrationappjava.service.EventRegistrationService;
 
 @Controller
 public class EventRegistrationController {
 
     private final EventService eventService;
-    private final RegistrationService registrationService;
+    private final EventRegistrationService eventRegistrationService;
     private final CategoryRepository categoryRepository;
 
     public EventRegistrationController(EventService eventService,
-                                  RegistrationService registrationService,
+                                  EventRegistrationService eventRegistrationService,
                                   CategoryRepository categoryRepository) {
         this.eventService = eventService;
-        this.registrationService = registrationService;
+        this.eventRegistrationService = eventRegistrationService;
         this.categoryRepository = categoryRepository;
     }
 
@@ -56,7 +55,7 @@ public class EventRegistrationController {
                                    Authentication auth,
                                    RedirectAttributes redirectAttributes) {
         try {
-            registrationService.register(id, auth.getName());
+            eventRegistrationService.register(id, auth.getName());
             redirectAttributes.addFlashAttribute("message", "Registration confirmed!");
             return "redirect:/registrations";
         } catch (BusinessRuleException | IllegalStateException ex) {
@@ -67,7 +66,7 @@ public class EventRegistrationController {
 
     @GetMapping("/registrations")
     public String myRegistrations(Authentication auth, Model model) {
-        model.addAttribute("registrations", registrationService.getUserRegistrations(auth.getName()));
+        model.addAttribute("registrations", eventRegistrationService.getUserRegistrations(auth.getName()));
         return "registrations/my-registrations";
     }
 
@@ -77,7 +76,7 @@ public class EventRegistrationController {
                                      RedirectAttributes redirectAttributes) {
         try {
             boolean isAdmin = hasRole(auth, "ROLE_ADMIN");
-            registrationService.cancelRegistration(id, auth.getName(), isAdmin);
+            eventRegistrationService.cancelRegistration(id, auth.getName(), isAdmin);
             redirectAttributes.addFlashAttribute("message", "Registration cancelled.");
         } catch (BusinessRuleException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());

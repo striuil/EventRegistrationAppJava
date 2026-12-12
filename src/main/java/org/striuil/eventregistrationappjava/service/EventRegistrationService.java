@@ -17,15 +17,15 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class RegistrationService {
+public class EventRegistrationService {
 
     private final RegistrationRepository registrationRepository;
     private final EventRepository eventRepository;
     private final UserRepository userRepository;
 
-    public RegistrationService(RegistrationRepository registrationRepository,
-                               EventRepository eventRepository,
-                               UserRepository userRepository) {
+    public EventRegistrationService(RegistrationRepository registrationRepository,
+                                    EventRepository eventRepository,
+                                    UserRepository userRepository) {
         this.registrationRepository = registrationRepository;
         this.eventRepository = eventRepository;
         this.userRepository = userRepository;

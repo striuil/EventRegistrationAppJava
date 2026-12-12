@@ -23,7 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class RegistrationServiceTest {
+class EventRegistrationServiceTest {
 
     @Mock
     private RegistrationRepository registrationRepository;
@@ -35,7 +35,7 @@ class RegistrationServiceTest {
     private UserRepository userRepository;
 
     @InjectMocks
-    private RegistrationService registrationService;
+    private EventRegistrationService eventRegistrationService;
 
     private User user;
     private Event openEvent;
@@ -65,7 +65,7 @@ class RegistrationServiceTest {
         when(registrationRepository.countByEventIdAndStatus(10L, "CONFIRMED")).thenReturn(1L);
         when(registrationRepository.save(any(Registration.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Registration created = registrationService.register(10L, "participant1");
+        Registration created = eventRegistrationService.register(10L, "participant1");
 
         assertThat(created.getStatus()).isEqualTo("CONFIRMED");
         assertThat(created.getUser()).isSameAs(user);
@@ -81,7 +81,7 @@ class RegistrationServiceTest {
         when(registrationRepository.findByUserIdAndEventId(1L, 10L)).thenReturn(Optional.empty());
         when(registrationRepository.countByEventIdAndStatus(10L, "CONFIRMED")).thenReturn(2L);
 
-        assertThatThrownBy(() -> registrationService.register(10L, "participant1"))
+        assertThatThrownBy(() -> eventRegistrationService.register(10L, "participant1"))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("capacity");
 
@@ -97,7 +97,7 @@ class RegistrationServiceTest {
         when(eventRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(openEvent));
         when(registrationRepository.findByUserIdAndEventId(1L, 10L)).thenReturn(Optional.of(existing));
 
-        assertThatThrownBy(() -> registrationService.register(10L, "participant1"))
+        assertThatThrownBy(() -> eventRegistrationService.register(10L, "participant1"))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("already registered");
 
@@ -111,7 +111,7 @@ class RegistrationServiceTest {
         when(userRepository.findByUsername("participant1")).thenReturn(Optional.of(user));
         when(eventRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(openEvent));
 
-        assertThatThrownBy(() -> registrationService.register(10L, "participant1"))
+        assertThatThrownBy(() -> eventRegistrationService.register(10L, "participant1"))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("deadline");
 

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+<jsp:include page="/WEB-INF/jsp/fragments/header.jsp"/>
 <div class="auth-container">
     <div class="auth-card" style="max-width: 820px;">
         <div class="brand">
@@ -69,8 +70,6 @@
         </c:choose>
         <div class="auth-footer">
             <a href="${pageContext.request.contextPath}/registrations">My registrations</a>
-            &middot;
-            <a href="${pageContext.request.contextPath}/">Home</a>
         </div>
     </div>
 </div>

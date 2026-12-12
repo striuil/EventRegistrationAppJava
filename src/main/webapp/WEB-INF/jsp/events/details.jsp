@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+<jsp:include page="/WEB-INF/jsp/fragments/header.jsp"/>
 <div class="auth-container">
     <div class="auth-card" style="max-width: 600px;">
         <div class="brand">

@@ -22,9 +22,9 @@
                 Your account may not have the required role.
             </p>
         </div>
-        <a href="${pageContext.request.contextPath}/"
+        <a href="${pageContext.request.contextPath}/events"
            class="primary-button button-link">
-            Back to homepage
+            Back to main page
         </a>
     </div>
 </div>

@@ -2,7 +2,8 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:padding-top="http://www.w3.org/1999/xhtml" xmlns:align-items="http://www.w3.org/1999/xhtml"
+      xmlns:min-height="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,8 @@
           href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<div class="auth-container">
+<jsp:include page="/WEB-INF/jsp/fragments/header.jsp"/>
+<div class="auth-container style="min-height: auto; align-items: flex-start; padding-top: 8px;">
     <div class="auth-card" style="max-width: 820px;">
         <div class="brand">
             <span class="brand-icon">ST</span>
@@ -65,8 +67,8 @@
         </c:forEach>
 
         <div class="auth-footer">
-            <a href="${pageContext.request.contextPath}/">
-                Back to home
+            <a href="${pageContext.request.contextPath}/events">
+                Back to main page
             </a>
         </div>
     </div>

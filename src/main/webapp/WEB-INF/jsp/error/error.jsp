@@ -22,7 +22,7 @@
         </div>
         <a href="${pageContext.request.contextPath}/events"
            class="primary-button button-link">
-            Back to events
+            Back to main page
         </a>
     </div>
 </div>

@@ -13,6 +13,7 @@
 </head>
 
 <body>
+<jsp:include page="/WEB-INF/jsp/fragments/header.jsp"/>
 <div class="auth-container">
     <div class="auth-card">
         <div class="brand">
