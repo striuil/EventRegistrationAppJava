@@ -35,6 +35,23 @@ public class EventService {
     }
 
     @Transactional(readOnly = true)
+    public List<Event> browseEvents(String keyword, Long categoryId) {
+        String cleanKeyword = (keyword != null) ? keyword.trim() : "";
+        return eventRepository.searchEvents(cleanKeyword, categoryId);
+    }
+
+    @Transactional(readOnly = true)
+    public Event getEventDetails(Long eventId) {
+        return eventRepository.findById(eventId)
+                .orElseThrow(() -> new IllegalArgumentException("Event not found: " + eventId));
+    }
+
+    @Transactional(readOnly = true)
+    public long getConfirmedCount(Long eventId) {
+        return registrationRepository.countByEventIdAndStatus(eventId, "CONFIRMED");
+    }
+
+    @Transactional(readOnly = true)
     public List<Event> getManagedEvents(String username, boolean isAdmin) {
         if (isAdmin) {
             return eventRepository.findAll();

@@ -49,8 +49,8 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
-//                        .defaultSuccessUrl("/events", false)
-                        .defaultSuccessUrl("/", false)
+                        .defaultSuccessUrl("/events", false)
+                        //.defaultSuccessUrl("/", false)
                         .failureUrl("/login?error=true")
                         .permitAll()
                 )
